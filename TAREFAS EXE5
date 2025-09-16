@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciador de Tarefas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f4f4f4;
+    }
+    h2 {
+      color: #333;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    li {
+      padding: 5px;
+      background: #fff;
+      margin-bottom: 4px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+    }
+    .concluida {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <h2> Gerenciador de Tarefas</h2>
+
+  <input type="text" id="novaTarefa" placeholder="Digite uma nova tarefa">
+  <button onclick="gerenciarTarefas(tarefas, 'adicionar')">Adicionar</button>
+  <button onclick="gerenciarTarefas(tarefas, 'remover')">Remover Concluídas</button>
+  <button onclick="gerenciarTarefas(tarefas, 'listar')">Listar Pendentes</button>
+
+  <h3>Tarefas:</h3>
+  <ul id="listaTarefas"></ul>
+
+  <script>
+    let tarefas = [];
+
+    function gerenciarTarefas(lista, acao) {
+      if (acao === 'adicionar') {
+        const descricao = document.getElementById('novaTarefa').value.trim();
+        if (descricao === "") {
+          alert("Digite uma descrição válida.");
+          return;
+        }
+        lista.push({ descricao: descricao, concluida: false });
+        document.getElementById('novaTarefa').value = '';
+      }
+
+      else if (acao === 'remover') {
+        tarefas = lista.filter(tarefa => !tarefa.concluida);
+      }
+
+      else if (acao === 'listar') {
+        // Nada a fazer aqui, apenas listamos abaixo
+      }
+
+      atualizarLista();
+    }
+
+    function atualizarLista() {
+      const ul = document.getElementById('listaTarefas');
+      ul.innerHTML = '';
+
+      tarefas.forEach((tarefa, index) => {
+        const li = document.createElement('li');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = tarefa.concluida;
+        checkbox.onchange = function() {
+          tarefa.concluida = checkbox.checked;
+          li.className = checkbox.checked ? 'concluida' : '';
+        };
+
+        li.appendChild(checkbox);
+        const texto = document.createTextNode(' ' + tarefa.descricao);
+        li.appendChild(texto);
+
+        if (tarefa.concluida) {
+          li.className = 'concluida';
+        }
+
+        ul.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
